@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="web/logo.png">
+<title>社團法人臺灣通用無障礙生活扶助協會（TFA）</title>
+<meta name="description" content="TFA 是非以營利為目的的公益性社會團體，推動無障礙社會融合，支持身心障礙者與弱勢群體的生活品質與自由。">
+<style>
+:root {
+  color-scheme: light;
+  --white: #fff;
+  --paper: #faf6ed;
+  --sage: #f5ecde;
+  --ink: #2b211b;
+  --muted: #6b5d53;
+  --leaf: #6f4c34;
+  --orange: #a54516;
+  --marigold: #e79b36;
+  --line: #eadfce;
+  --body-face: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --display-face: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-space: clamp(3.5rem, 7.5vw, 6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font: 1.125rem / 1.75 var(--body-face);
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  font-family: var(--display-face);
+  font-weight: 750;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  letter-spacing: .015em;
+}
+
+h3 { font-size: clamp(1.25rem, 1.75vw, 1.5rem); }
+p { color: var(--muted); }
+img { display: block; max-inline-size: 100%; block-size: auto; }
+
+a {
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: #6f4c3426;
+}
+
+a:focus-visible, main:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+[id] { scroll-margin-top: 1.25rem; }
+
+.wrap {
+  width: min(100% - var(--gutter) * 2, 72rem);
+  margin-inline: auto;
+}
+
+.skip-link, .sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  z-index: 5;
+  inset-block-start: 1rem;
+  inset-inline-start: var(--gutter);
+  inline-size: auto;
+  block-size: auto;
+  padding: .6rem 1rem;
+  clip-path: none;
+  background: var(--white);
+  color: var(--leaf);
+}
+
+.skip-link:hover { color: var(--orange); }
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  padding-block: 1.125rem;
+}
+
+.logo { width: min(22rem, 100%); }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem clamp(.5rem, 1.45vw, 1.25rem);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  justify-content: center;
+  padding-inline: .125rem;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.hero { background: var(--paper); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.25rem);
+  padding-block: clamp(2.5rem, 5.25vw, 4.5rem);
+}
+
+h1 {
+  font-size: clamp(3.375rem, 6.25vw, 5.75rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+h1 span { color: var(--orange); }
+
+.hero p {
+  max-inline-size: 23em;
+  margin-top: 1.5rem;
+  font-size: clamp(1.125rem, 1.65vw, 1.375rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.375rem;
+  margin-top: 1.625rem;
+}
+
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .75em;
+  min-block-size: 3rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-underline-offset: .3em;
+}
+
+.primary-link {
+  background: var(--leaf);
+  color: var(--white);
+  padding: .5rem 1rem;
+  border-radius: .25rem;
+  text-decoration: none;
+}
+
+.primary-link:hover { background: var(--ink); text-decoration: underline; }
+
+.secondary-link { color: var(--leaf); }
+.secondary-link:hover { color: var(--orange); }
+
+.hero-figure img {
+  inline-size: 100%;
+  border-radius: .5rem .5rem 0 0;
+}
+
+/* Use the original 1:12 slope as a frame beneath the uncropped photograph. */
+.hero-figure::after {
+  content: "";
+  display: block;
+  aspect-ratio: 12 / 1;
+  margin-top: .375rem;
+  background: var(--marigold);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1rem, 4vw, 3.5rem);
+}
+
+.split > h2, .care-intro h2 { margin: 0; }
+
+#about { padding-block: clamp(2.5rem, 5.5vw, 4.5rem); background: var(--sage); }
+
+.statement {
+  color: var(--ink);
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  line-height: 1.8;
+}
+
+#photos, #news, #work, #info { padding-block: var(--section-space); }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.gallery figure { grid-column: span 5; }
+.gallery figure:first-child, .gallery figure:last-child { grid-column: span 7; }
+.gallery img { width: 100%; border-radius: .5rem; }
+
+figcaption {
+  margin-block-start: .625rem;
+  padding: .375rem 0 .625rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+#news { background: var(--paper); }
+
+.news {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.news li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: .5rem 1.25rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.news time {
+  color: var(--orange);
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.news h3 { text-wrap: pretty; }
+
+.news a {
+  display: inline-block;
+  align-content: center;
+  min-block-size: 2.75rem;
+  text-decoration-color: var(--leaf);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .19em;
+}
+
+.news a:hover { color: var(--orange); text-decoration-color: currentColor; }
+.news p { margin-top: .375rem; }
+
+.list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.row {
+  border-top: 2px solid var(--line);
+  padding-top: 1.125rem;
+}
+
+.row h3, .care h3 { margin-bottom: .375rem; }
+
+.care-panel {
+  padding: clamp(1.5rem, 4.5vw, 4rem);
+  border-radius: .75rem;
+  background: var(--sage);
+}
+
+.care-intro p { margin-top: 1rem; }
+
+.care {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.care li { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+
+.info-list {
+  display: grid;
+  grid-template-columns: minmax(6em, .55fr) minmax(0, 2fr);
+  border-top: 1px solid var(--line);
+}
+
+.info-list dt, .info-list dd {
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-list dt { color: var(--leaf); font-weight: 700; }
+.todo { color: var(--orange); }
+
+footer {
+  background: var(--paper);
+  padding-block: 1.625rem;
+  font-size: 1rem;
+  border-top: 3px solid var(--marigold);
+}
+
+@media (max-width: 52rem) {
+  .logo { width: min(19rem, 100%); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero p { margin-top: 1rem; max-inline-size: 32em; }
+  .hero-actions { margin-top: 1.125rem; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 36rem) {
+  .site-header .wrap { padding-block: .75rem .25rem; gap: .25rem; }
+  nav { width: 100%; justify-content: space-between; }
+  .hero-grid { padding-block: 2.5rem 2rem; }
+  .gallery, .news li, .list { grid-template-columns: minmax(0, 1fr); }
+  .gallery figure, .gallery figure:first-child, .gallery figure:last-child { grid-column: auto; }
+  .news li { gap: .375rem; }
+  .care-panel { border-radius: .5rem; }
+  .info-list { grid-template-columns: minmax(0, 1fr); }
+  .info-list dt { padding-block: .625rem 0; border-bottom: 0; }
+  .info-list dd { padding-block: .125rem .625rem; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="wrap">
+    <img class="logo" src="web/logo-wide.png" alt="臺灣通用無障礙生活扶助協會" width="1200" height="231">
+    <nav aria-label="主選單">
+      <a href="#about">宗旨</a>
+      <a href="#photos">活動</a>
+      <a href="#news">媒體報導</a>
+      <a href="#work">任務</a>
+      <a href="#info">協會資料</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>讓生活<br><span>沒有門檻</span></h1>
+        <p>臺灣通用無障礙生活扶助協會，推動無障礙社會融合，讓身心障礙者與弱勢群體自在、完整地生活。</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#photos">活動紀錄 <span aria-hidden="true">↓</span></a>
+          <a class="secondary-link" href="#info">協會資料</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="web/group.jpg" alt="協會夥伴與長者、志工持協會旗幟大合照" width="1800" height="1350" fetchpriority="high">
+      </figure>
+    </div>
+  </div>
+
+<section id="about"><div class="wrap split">
+  <h2>我們的宗旨</h2>
+  <p class="statement">本會是依法設立、非以營利為目的的公益性社會團體。我們推動無障礙社會融合，確保身心障礙者、弱勢群體享有完整的生活品質及自由；支持政府長期照顧及相關政策與公益活動，並透過跨界合作提升無障礙服務的效率與品質，創造政府、弱勢群體及服務提供者共贏的局面。</p>
+</div></section>
+
+<section id="photos"><div class="wrap">
+  <h2>活動紀錄</h2>
+  <div class="gallery">
+    <figure><img src="web/boccia.jpg" alt="地板滾球活動，與月亮心夥伴及選手持旗合影" width="1800" height="1350" loading="lazy"><figcaption>地板滾球活動</figcaption></figure>
+    <figure><img src="web/moonheart.jpg" alt="輪椅夥伴與志工在戶外持旗合影" width="1800" height="1350" loading="lazy"><figcaption>與月亮心夥伴同行</figcaption></figure>
+    <figure><img src="web/market-group.jpg" alt="協會夥伴在深坑區跳蚤市場公益活動持旗合影" width="1800" height="1350" loading="lazy"><figcaption>深坑區跳蚤市場公益活動（2026.01.25）</figcaption></figure>
+    <figure><img src="web/market-stage.jpg" alt="協會夥伴在公益活動舞台準備演出" width="1800" height="1350" loading="lazy"><figcaption>公益活動音樂演出（2026.01.25）</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="news"><div class="wrap split">
+  <h2>媒體報導</h2>
+  <span id="external-news-note" class="sr-only">在新分頁開啟</span>
+  <ul class="news" role="list">
+    <li>
+      <time datetime="2026-11-15">2026.11.15</time>
+      <div>
+        <h3><a href="https://tw.news.yahoo.com/%E6%96%B0%E5%8C%97%E6%9B%BF%E4%BB%A3%E5%BD%B9%E5%85%AC%E7%9B%8A%E6%9C%8D%E5%8B%99%E4%BF%83%E4%B8%96%E4%BB%A3%E4%BA%A4%E6%B5%81-83%E6%AD%B2%E5%A5%B6%E5%A5%B6%E6%A8%82%E8%88%87%E9%9D%92%E5%B9%B4%E5%90%8C%E6%AD%A1-054741612.html" target="_blank" rel="noopener" aria-describedby="external-news-note">新北替代役公益服務促世代交流　83歲奶奶樂與青年同歡 <span aria-hidden="true">↗</span></a></h3>
+        <p>本會參與新北市政府民政局與板橋區公所舉辦的「樂齡同歡慶生會」。民眾日報報導，Yahoo 新聞轉載。</p>
+      </div>
+    </li>
+    <li>
+      <time datetime="2025-06-28">2025.06.28</time>
+      <div>
+        <h3><a href="https://www.cdns.com.tw/articles/1243102" target="_blank" rel="noopener" aria-describedby="external-news-note">新北替代役備役青年齊心助力　公益奏響無障礙樂章 <span aria-hidden="true">↗</span></a></h3>
+        <p>本會與新北市政府民政局、喜樂家族社會福利基金會在石碇合辦「無障礙樂章」公益活動，並安排無障礙接送車輛。中華日報報導。</p>
+      </div>
+    </li>
+  </ul>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>我們的任務</h2>
+  <ul class="list" role="list">
+    <li class="row"><h3>生活品質與自主</h3><p>支援政府、激勵民間協力，提升身心障礙者與弱勢群體的生活品質及自主性。</p></li>
+    <li class="row"><h3>無障礙服務普及</h3><p>響應關懷與長照政策，協助有需要的人完整融入社會生活。</p></li>
+    <li class="row"><h3>倡議與培訓</h3><p>傳播無障礙環境的重要性，進行公眾宣導，並培訓相關服務提供者。</p></li>
+    <li class="row"><h3>產官學研合作</h3><p>持續改善無障礙服務的效能與品質，讓政府、受益群體與服務提供者共榮共存。</p></li>
+    <li class="row"><h3>公益活動</h3><p>主動策劃與參與公益活動，營造開放、無障礙的社會環境與平等的生活體驗。</p></li>
+    <li class="row"><h3>輔具與社會參與</h3><p>推廣輔具補助政策與社會參與計畫，讓年長者及行動不便者獲得適切的支持與照顧。</p></li>
+  </ul>
+</div></section>
+
+<section id="care"><div class="wrap split care-panel">
+  <div class="care-intro">
+  <h2>長期照顧支持服務</h2>
+  <p>本會章程所定任務，依《長期照顧服務法》及其授權子法，包含下列支持服務：</p><p>本會為新北長照特約廠商。</p>
+  </div>
+  <ul class="care" role="list">
+    <li><h3>關懷訪視及資源連結</h3><p>協助有長照需求的人取得適當資源，提供政策諮詢及轉介。</p></li>
+    <li><h3>家庭照顧者支持</h3><p>提供情緒支持與資訊分享，協助瞭解可申請的政府資源。</p></li>
+    <li><h3>長照相關活動</h3><p>辦理宣導、講座與工作坊，提升社會對長期照顧的認識。</p></li>
+  </ul>
+</div></section>
+
+<section id="info"><div class="wrap split">
+  <h2>協會資料</h2>
+  <dl class="info-list">
+    <dt>全名</dt><dd>社團法人臺灣通用無障礙生活扶助協會</dd>
+    <dt>簡稱</dt><dd translate="no">TFA</dd>
+    <dt>主管機關</dt><dd>內政部</dd>
+    <dt>章程備查</dt><dd>內政部 114 年 5 月臺內團字第 1140016795 號函</dd>
+    <dt>組織區域</dt><dd>全國</dd><dt>長照服務</dt><dd>新北長照特約廠商</dd>
+    <dt>統一編號</dt><dd>60236568</dd>
+    <dt>會址</dt><dd>新北市新店區廣興路 7 號 6 樓</dd>
+    <dt>電話</dt><dd><a href="tel:+886978984037">0978-984-037</a></dd>
+    <dt>電子郵件</dt><dd><a href="mailto:tfa.official.9499@gmail.com">tfa.official.9499@gmail.com</a></dd>
+  </dl>
+</div></section>
+</main>
+<footer><div class="wrap">© 社團法人臺灣通用無障礙生活扶助協會</div></footer>
+</body>
+</html>
